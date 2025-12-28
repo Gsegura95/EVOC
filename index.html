@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EVOC Master Quiz (All Questions)</title>
+  <style>
+    :root {
+      --bg: #071225;
+      --panel: #0c1b33;
+      --panel2: #0a172c;
+      --text: #e9f0ff;
+      --muted: rgba(233,240,255,.75);
+      --line: rgba(233,240,255,.14);
+      --good: #2ecc71;
+      --bad: #ff5a6a;
+      --accent: #78a6ff;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: radial-gradient(1200px 700px at 15% 0%, rgba(120,166,255,.18), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(46,204,113,.12), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 22px 16px 90px; }
+    header {
+      background: linear-gradient(180deg, rgba(120,166,255,.10), rgba(120,166,255,0));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px 18px 14px;
+      box-shadow: var(--shadow);
+    }
+    h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: .2px; }
+    .sub { color: var(--muted); font-size: 13px; margin: 0; }
+    .toolbar {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .btn {
+      background: rgba(120,166,255,.14);
+      border: 1px solid rgba(120,166,255,.28);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform .05s ease, background .15s ease, border-color .15s ease;
+      user-select: none;
+    }
+    .btn:hover { background: rgba(120,166,255,.20); border-color: rgba(120,166,255,.38); }
+    .btn:active { transform: translateY(1px); }
+    .btn.secondary {
+      background: rgba(233,240,255,.06);
+      border-color: var(--line);
+    }
+    .btn.secondary:hover { background: rgba(233,240,255,.09); }
+    .pill {
+      display: inline-flex; gap: 8px; align-items: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(233,240,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .pill strong { color: var(--text); }
+    .seg {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      margin-top: 14px;
+    }
+    .seg .tab {
+      background: rgba(233,240,255,.05);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .15s ease, border-color .15s ease;
+    }
+    .seg .tab.active {
+      background: rgba(120,166,255,.22);
+      border-color: rgba(120,166,255,.42);
+    }
+    .grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(233,240,255,.06), rgba(233,240,255,.04));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 14px 14px 10px;
+    }
+    .meta {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+    .qnum {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(233,240,255,.78);
+      background: rgba(233,240,255,.06);
+      border: 1px solid var(--line);
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+    .sect {
+      font-size: 12px;
+      color: rgba(233,240,255,.78);
+    }
+    .question {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 10px;
+    }
+    .answers { display: grid; gap: 8px; }
+    .choice {
+      border: 1px solid var(--line);
+      background: rgba(7,18,37,.35);
+      padding: 10px 10px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color .15s ease, background .15s ease, transform .05s ease;
+      user-select: none;
+    }
+    .choice:hover { background: rgba(7,18,37,.48); border-color: rgba(120,166,255,.34); }
+    .choice:active { transform: translateY(1px); }
+    .choice .row { display: flex; gap: 10px; align-items: flex-start; }
+    .letter {
+      width: 26px; height: 26px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-family: var(--mono);
+      font-size: 12px;
+      background: rgba(233,240,255,.06);
+      border: 1px solid var(--line);
+      flex: 0 0 auto;
+      color: rgba(233,240,255,.88);
+    }
+    .txt { flex: 1 1 auto; font-size: 13px; color: rgba(233,240,255,.92); }
+    .fb {
+      display: none;
+      margin: 8px 0 0 36px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .choice.correct {
+      border-color: rgba(46,204,113,.55);
+      background: rgba(46,204,113,.10);
+    }
+    .choice.correct .letter {
+      border-color: rgba(46,204,113,.55);
+      background: rgba(46,204,113,.12);
+      color: rgba(233,240,255,.96);
+    }
+    .choice.wrong {
+      border-color: rgba(255,90,106,.55);
+      background: rgba(255,90,106,.09);
+    }
+    .choice.wrong .letter {
+      border-color: rgba(255,90,106,.55);
+      background: rgba(255,90,106,.12);
+      color: rgba(233,240,255,.96);
+    }
+    .choice.reveal .fb { display: block; }
+    .footerbar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      backdrop-filter: blur(10px);
+      background: rgba(7,18,37,.78);
+      border-top: 1px solid var(--line);
+      padding: 12px 16px;
+    }
+    .footerinner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .score {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: rgba(233,240,255,.82);
+    }
+    .hint {
+      font-size: 12px;
+      color: rgba(233,240,255,.70);
+    }
+    .search { flex: 1 1 240px; min-width: 220px; }
+    input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(233,240,255,.05);
+      color: var(--text);
+      outline: none;
+    }
+    input[type="search"]::placeholder { color: rgba(233,240,255,.55); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>EVOC Master Quiz (All Questions)</h1>
+      <p class="sub">Click an answer to check it. Use the controls to reveal or clear all. Sections are based on the PDF headings.</p>
+
+      <div class="toolbar">
+        <span class="pill"><strong id="shownCount">0</strong> shown</span>
+        <span class="pill"><strong id="totalCount">0</strong> total</span>
+        <span class="pill"><strong id="scoreNow">0</strong> correct / <strong id="attemptsNow">0</strong> attempted</span>
+        <span class="pill">Filter: <strong id="activeSection">All</strong></span>
+      </div>
+
+      <div class="seg" id="tabs"></div>
+    </header>
+
+    <div class="grid" id="quiz"></div>
+  </div>
+
+  <div class="footerbar">
+    <div class="footerinner">
+      <div class="search">
+        <input id="qSearch" type="search" placeholder="Search questions (e.g., “intersection”, “SIPDE”, “braking”)…" />
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;">
+        <button class="btn secondary" id="clearAll">Clear all</button>
+        <button class="btn" id="revealAll">Reveal all</button>
+      </div>
+      <div style="flex: 1 1 100%; display:flex; justify-content:space-between; gap:10px; align-items:center;">
+        <div class="hint">Tip: “Reveal all” will show the correct answer for every question in the current filter.</div>
+        <div class="score" id="scoreLine">Score: 0 / 0</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // Data is pulled word-for-word from your PDF.
+  const DATA = [{"id": 1, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Police officers engage in how many types of driving?", "options": {"A": "Two", "B": "Four", "C": "Three", "D": "Five"}, "correct": "C"}, {"id": 2, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which of the following is a type of police driving?", "options": {"A": "Defensive driving", "B": "Emergency driving", "C": "Commercial driving", "D": "Civilian driving"}, "correct": "B"}, {"id": 3, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which of the following is NOT one of the three types of police driving?", "options": {"A": "Patrol driving", "B": "Emergency driving", "C": "Pursuit driving", "D": "Defensive driving"}, "correct": "D"}, {"id": 4, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "How many possible escape routes should an officer plan for?", "options": {"A": "Two", "B": "Four", "C": "Five", "D": "Three"}, "correct": "D"}, {"id": 5, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which escape route is considered the easiest one to control?", "options": {"A": "Left", "B": "Rear", "C": "Right", "D": "Front"}, "correct": "D"}, {"id": 6, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Road and weather conditions will warrant what change in following distance?", "options": {"A": "Decreased following distance", "B": "No change in following distance", "C": "Increased following distance", "D": "Eliminated following distance"}, "correct": "C"}, {"id": 7, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Following distance should be doubled for which road conditions?", "options": {"A": "Snow and ice-covered roads", "B": "Dry pavement", "C": "Wet roads, loose gravel, and dirt roads", "D": "High-speed highways"}, "correct": "C"}, {"id": 8, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Following distance should be tripled for which condition?", "options": {"A": "Rain", "B": "Night driving", "C": "Heavy traffic", "D": "Snow and ice-covered roadways"}, "correct": "D"}, {"id": 9, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "When stopped in traffic, proper space cushion means the officer should see:", "options": {"A": "The license plate of the vehicle ahead", "B": "The rear tires of the vehicle in front contacting the roadway", "C": "The front bumper of the vehicle ahead", "D": "The rearview mirror of the vehicle ahead"}, "correct": "B"}, {"id": 10, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "The space cushion allows the officer to:", "options": {"A": "Reduce fuel consumption", "B": "Exit the vehicle faster", "C": "Avoid traffic citations", "D": "Get out of the way of a fast-approaching vehicle from the rear"}, "correct": "D"}, {"id": 11, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Reaction distance is defined as:", "options": {"A": "The distance traveled after braking", "B": "The distance between two vehicles", "C": "How far a car travels during the driver’s reaction time before braking", "D": "The stopping distance of the vehicle"}, "correct": "C"}, {"id": 12, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Average reaction time is approximately:", "options": {"A": "0.25–0.5 seconds", "B": "1.5–2 seconds", "C": "0.75–1 second", "D": "2–3 seconds"}, "correct": "C"}, {"id": 13, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which factor affects braking distance?", "options": {"A": "Driver mood", "B": "Vehicle weight", "C": "Driver age", "D": "Time of day"}, "correct": "B"}, {"id": 14, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Braking distance is best described as:", "options": {"A": "Distance traveled before seeing a hazard", "B": "Distance traveled while turning", "C": "Distance traveled during reaction time", "D": "Distance traveled from brake application until complete stop"}, "correct": "D"}, {"id": 15, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "The most common accident location for emergency vehicle operators is:", "options": {"A": "Residential streets", "B": "Parking lots", "C": "Intersections", "D": "Highways"}, "correct": "C"}, {"id": 16, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Approximately what percentage of emergency vehicle accidents occur at intersections?", "options": {"A": "25%", "B": "37%", "C": "75%", "D": "50%"}, "correct": "D"}, {"id": 17, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "During intersection management, officers must stop at:", "options": {"A": "Stop signs only", "B": "Red lights only", "C": "Flashing red lights only", "D": "All red lights, flashing red lights, and stop signs"}, "correct": "D"}, {"id": 18, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "A stale green light requires the officer to:", "options": {"A": "Accelerate through the intersection", "B": "Stop immediately", "C": "Ignore surrounding traffic", "D": "Cover the brake, slow down, scan the intersection, and check turn lanes"}, "correct": "D"}, {"id": 19, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which passing action creates a higher risk during emergency response?", "options": {"A": "Passing on the left", "B": "Passing on highways", "C": "Passing on the right", "D": "Passing at intersections"}, "correct": "C"}, {"id": 20, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which is listed as a common problem for emergency vehicle operators?", "options": {"A": "Speed control", "B": "Driver triangle", "C": "Lane discipline", "D": "Vehicle maintenance"}, "correct": "B"}, {"id": 21, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Why should backing be avoided whenever possible?", "options": {"A": "It increases fuel consumption", "B": "It violates department policy", "C": "It slows response times", "D": "The chance for a collision is always high while driving in reverse"}, "correct": "D"}, {"id": 22, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "A vehicle going backwards is extremely sensitive to:", "options": {"A": "Steering only", "B": "Braking only", "C": "Steering, braking, and acceleration", "D": "Speed only"}, "correct": "C"}, {"id": 23, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "What are the three components of the Driver Triangle?", "options": {"A": "Speed, control, vision", "B": "Driver, policy, environment", "C": "The driver, the machine, the environment", "D": "Training, experience, equipment"}, "correct": "C"}, {"id": 24, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Police drivers should operate their vehicle at what percentage of THEIR capability?", "options": {"A": "100%", "B": "90%", "C": "80%", "D": "70%"}, "correct": "C"}, {"id": 25, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Operating at 80 percent capability is best accomplished by:", "options": {"A": "Increasing acceleration", "B": "Using emergency lights", "C": "Driving more aggressively", "D": "Slowing the speed of the vehicle"}, "correct": "D"}, {"id": 26, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "The driving environment includes:", "options": {"A": "Speed, braking, steering", "B": "Weather, traffic, and road design", "C": "Training, experience, policy", "D": "Lights, sirens, radios"}, "correct": "B"}, {"id": 27, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Officers must change their driving to adapt to:", "options": {"A": "Department schedules", "B": "Supervisor expectations", "C": "The driving environment", "D": "Vehicle horsepower"}, "correct": "C"}, {"id": 28, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Officers must remain calm during high-risk driving situations such as:", "options": {"A": "Routine patrol", "B": "Parking enforcement", "C": "Traffic stops", "D": "Emergency responses and pursuits"}, "correct": "D"}, {"id": 29, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "SIPDE stands for:", "options": {"A": "Scan, Identify, Predict, Decide, Execute", "B": "Stop, Inspect, Plan, Drive, Evaluate", "C": "Search, Inspect, Protect, Defend, Escape", "D": "Speed, Identify, Perform, Drive, Execute"}, "correct": "A"}, {"id": 30, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which emotional factor blocks common sense and impedes decision-making?", "options": {"A": "Frustration", "B": "Excitement", "C": "Mental fitness", "D": "Fatigue"}, "correct": "B"}, {"id": 31, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which emotional factor curtails awareness and slows reactions?", "options": {"A": "Excitement", "B": "Adrenaline", "C": "Frustration", "D": "Confidence"}, "correct": "C"}, {"id": 32, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Adrenaline negatively affects driving because it:", "options": {"A": "Increases focus", "B": "Improves coordination", "C": "Reduces blood and oxygen to the brain", "D": "Eliminates fatigue"}, "correct": "C"}, {"id": 33, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which are physical aspects of the driver?", "options": {"A": "Vision, hearing, coordination, physical size", "B": "Speed, braking, steering", "C": "Weather, traffic, lighting", "D": "Policy, training, response"}, "correct": "A"}, {"id": 34, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which medical condition may jeopardize a driver’s ability to maintain full control of a vehicle?", "options": {"A": "Fatigue", "B": "Stress", "C": "Seizures or spasms", "D": "Distraction"}, "correct": "C"}, {"id": 35, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "More than what percentage of traffic deaths occur at night?", "options": {"A": "25%", "B": "40%", "C": "50%", "D": "75%"}, "correct": "C"}, {"id": 36, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Fatalities are how much higher at night than during the day?", "options": {"A": "Twice as high", "B": "Three times higher", "C": "Four times higher", "D": "The same"}, "correct": "B"}, {"id": 37, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "What are the TOP THREE contributors to night driving accidents?", "options": {"A": "Speeding, weather, construction", "B": "Fatigue, drinking, reduced visibility", "C": "Inexperience, distraction, speed", "D": "Traffic, pedestrians, lighting"}, "correct": "B"}, {"id": 38, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "The most common error during night driving is:", "options": {"A": "Speeding", "B": "Improper lane changes", "C": "Driving without headlights", "D": "Overdriving the headlights"}, "correct": "D"}, {"id": 39, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Under ideal conditions with high beams, a driver can see a pedestrian in white from approximately:", "options": {"A": "150 feet", "B": "200 feet", "C": "300 feet", "D": "500 feet"}, "correct": "C"}, {"id": 40, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Under ideal conditions, it takes approximately how many feet to stop a vehicle at 55 mph?", "options": {"A": "250 feet", "B": "300 feet", "C": "317 feet", "D": "350 feet"}, "correct": "C"}, {"id": 41, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Under ideal conditions with high beams, a driver can see a pedestrian wearing white from approximately:", "options": {"A": "200 feet", "B": "250 feet", "C": "300 feet", "D": "317 feet"}, "correct": "C"}, {"id": 42, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Considering reaction time and braking distance, how far does it take the average driver to stop at 55 mph under ideal conditions?", "options": {"A": "250 feet", "B": "300 feet", "C": "317 feet", "D": "365 feet"}, "correct": "C"}, {"id": 43, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "At 30 miles per hour, what is the driver’s reaction distance?", "options": {"A": "22 feet", "B": "33 feet", "C": "44 feet", "D": "55 feet"}, "correct": "B"}, {"id": 44, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "At 30 miles per hour, what is the vehicle’s stopping distance?", "options": {"A": "33 feet", "B": "44 feet", "C": "55 feet", "D": "88 feet"}, "correct": "C"}, {"id": 45, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "The total stopping distance at 30 miles per hour is:", "options": {"A": "55 feet", "B": "66 feet", "C": "77 feet", "D": "88 feet"}, "correct": "D"}, {"id": 46, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Visibility can drop to less than how many feet if a pedestrian is wearing dark clothing and the driver is using low beams?", "options": {"A": "50 feet", "B": "75 feet", "C": "100 feet", "D": "150 feet"}, "correct": "C"}, {"id": 47, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Difficulty in visual perception begins at:", "options": {"A": "Full darkness", "B": "Midnight", "C": "Dusk", "D": "Dawn"}, "correct": "C"}, {"id": 48, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "The same visual perception problem that occurs at dusk also exists at:", "options": {"A": "Midnight", "B": "Dawn", "C": "Late night", "D": "Early evening"}, "correct": "B"}, {"id": 49, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Vehicle speed should be no greater than:", "options": {"A": "The posted speed limit", "B": "Traffic flow", "C": "Road conditions", "D": "The driver’s ability to recover from glare"}, "correct": "D"}, {"id": 50, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Average glare recovery time is approximately:", "options": {"A": "1–2 seconds", "B": "3–4 seconds", "C": "5–7 seconds", "D": "8–10 seconds"}, "correct": "C"}, {"id": 51, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Traveling at 50 mph with a five-second glare recovery time, a driver will travel approximately how far in total blindness?", "options": {"A": "250 feet", "B": "300 feet", "C": "317 feet", "D": "365 feet"}, "correct": "D"}, {"id": 52, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Which instrument panel light color is best for clarity at night?", "options": {"A": "Blue", "B": "Green", "C": "White", "D": "Red"}, "correct": "D"}, {"id": 53, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Driving over the posted speed limit makes it more difficult to accurately judge:", "options": {"A": "Road conditions", "B": "Traffic signals", "C": "Stopping distance", "D": "A speeding vehicle’s rate of speed"}, "correct": "D"}, {"id": 54, "section": "EVOC - MULTIPLE CHOICE QUESTIONS", "q": "Fatigue during night driving impairs:", "options": {"A": "Vision only", "B": "Reaction only", "C": "Coordination only", "D": "Night vision, coordination, and reaction"}, "correct": "D"}, {"id": 55, "section": "Vehicle Road Response / Dynamics", "q": "Vehicle dynamics is the study of:", "options": {"A": "Traffic laws", "B": "Driver behavior", "C": "Vehicle maintenance", "D": "Forces acting on vehicles in motion and their response"}, "correct": "D"}, {"id": 56, "section": "Vehicle Road Response / Dynamics", "q": "A high center of gravity exaggerates:", "options": {"A": "Forward motion", "B": "Vertical motion", "C": "Side-to-side motion", "D": "Braking motion"}, "correct": "C"}, {"id": 57, "section": "Vehicle Road Response / Dynamics", "q": "Which of the following affects vehicle road response?", "options": {"A": "Traffic lights", "B": "Soft shoulders", "C": "School zones", "D": "Crosswalks"}, "correct": "B"}, {"id": 58, "section": "Braking", "q": "The shortest stopping distance is achieved by:", "options": {"A": "Panic braking", "B": "Pumping the brakes", "C": "Threshold braking", "D": "Engine braking"}, "correct": "C"}, {"id": 59, "section": "Braking", "q": "Threshold braking is achieved by:", "options": {"A": "Slamming the brakes fully", "B": "Pumping the brakes repeatedly", "C": "Applying steady even pressure just before ABS engages", "D": "Steering while braking"}, "correct": "C"}, {"id": 60, "section": "Braking", "q": "If the front tires lock up, turning the steering wheel will:", "options": {"A": "Increase control", "B": "Reduce stopping distance", "C": "Have no effect on direction", "D": "Sharpen turning ability"}, "correct": "C"}, {"id": 61, "section": "Braking", "q": "To change direction, the tires must be:", "options": {"A": "Sliding", "B": "Skidding", "C": "Locked", "D": "Rolling"}, "correct": "D"}, {"id": 62, "section": "Braking", "q": "Stopping distance is defined as:", "options": {"A": "Reaction distance only", "B": "Brake distance only", "C": "Reaction distance plus brake distance", "D": "Distance traveled in one second"}, "correct": "C"}, {"id": 63, "section": "Braking", "q": "Braking distance is most affected by:", "options": {"A": "Driver experience", "B": "Speed, vehicle weight, vehicle condition, and road surface", "C": "Time of day", "D": "Weather only"}, "correct": "B"}, {"id": 64, "section": "Braking", "q": "According to the four-second rule, following distance should be increased two to three times when:", "options": {"A": "Traffic is light", "B": "Driving during daylight hours", "C": "Road conditions are poor", "D": "The driver is experienced"}, "correct": "C"}, {"id": 65, "section": "Braking", "q": "Which condition requires an increased following distance under the four-second rule?", "options": {"A": "Clear visibility", "B": "Dry pavement", "C": "Large, heavy vehicles", "D": "Light traffic"}, "correct": "C"}, {"id": 66, "section": "Braking", "q": "Driver fatigue affects following distance because:", "options": {"A": "It improves reaction time", "B": "It increases vehicle control", "C": "It reduces stopping distance", "D": "It slows reaction and judgment"}, "correct": "D"}, {"id": 67, "section": "SEATING POSITION", "q": "For proper seating position, the officer must:", "options": {"A": "Sit reclined for comfort", "B": "Keep one hand on the wheel", "C": "Have the seat belt buckled and properly adjusted", "D": "Sit close to the steering wheel"}, "correct": "C"}, {"id": 68, "section": "SEATING POSITION", "q": "Proper hand placement on the steering wheel is:", "options": {"A": "10 and 2", "B": "8 and 4", "C": "9 and 3", "D": "12 and 6"}, "correct": "C"}, {"id": 69, "section": "SEATING POSITION", "q": "Proper seating position includes:", "options": {"A": "Locked elbows", "B": "Body erect with elbows slightly bent", "C": "Leaning forward", "D": "One hand resting"}, "correct": "B"}, {"id": 70, "section": "STEERING", "q": "When a vehicle is moving forward, hands should be positioned:", "options": {"A": "At any comfortable location", "B": "At 10 and 2", "C": "At 9 and 3", "D": "At the top of the wheel"}, "correct": "C"}, {"id": 71, "section": "STEERING", "q": "Which of the following is an acceptable steering method?", "options": {"A": "Palm steering", "B": "One-hand steering", "C": "Full input (elbow to elbow)", "D": "Knee steering"}, "correct": "C"}, {"id": 72, "section": "STEERING", "q": "Smooth steering combined with proper accelerator application helps:", "options": {"A": "Increase speed", "B": "Reduce stopping distance", "C": "Reduce weight transfer", "D": "Improve siren effectiveness"}, "correct": "C"}, {"id": 73, "section": "WEIGHT TRANSFER", "q": "Weight transfer refers to:", "options": {"A": "Vehicle suspension movement", "B": "Change in load borne by different wheels", "C": "Tire wear during turns", "D": "Steering wheel movement"}, "correct": "B"}, {"id": 74, "section": "WEIGHT TRANSFER", "q": "Load transfer occurs during acceleration, which includes:", "options": {"A": "Turning only", "B": "Cruising", "C": "Braking and deceleration", "D": "Idling"}, "correct": "C"}, {"id": 75, "section": "TRUE APEX", "q": "A true apex is defined as:", "options": {"A": "The center of a turn", "B": "The exit point of a curve", "C": "The geometrical high point on the inside of a turn", "D": "The outside edge of the roadway"}, "correct": "C"}, {"id": 76, "section": "TRUE APEX", "q": "The correct line of travel through a true apex turn is:", "options": {"A": "Inside-outside-inside", "B": "Outside-inside-outside", "C": "Straight through the middle", "D": "Outside only"}, "correct": "B"}, {"id": 77, "section": "APPROACHING INTERSECTIONS", "q": "When approaching intersections, officers must always expect the general public to:", "options": {"A": "Yield immediately", "B": "Follow traffic laws", "C": "Ignore emergency vehicles", "D": "Stop completely"}, "correct": "C"}, {"id": 78, "section": "USE OF SIREN", "q": "Siren effectiveness:", "options": {"A": "Increases with speed", "B": "Is unaffected by speed", "C": "Decreases with speed", "D": "Depends on traffic density"}, "correct": "C"}, {"id": 79, "section": "USE OF SIREN", "q": "At approximately 60 miles per hour, the effective siren range is:", "options": {"A": "300 feet", "B": "150 feet", "C": "50 feet", "D": "About 12 feet"}, "correct": "D"}, {"id": 80, "section": "USE OF SIREN", "q": "At approximately 40 miles per hour, the effective siren range is:", "options": {"A": "About 12 feet", "B": "About 100 feet", "C": "About 300 feet", "D": "About 500 feet"}, "correct": "C"}, {"id": 81, "section": "USE OF SIREN", "q": "“Sirencide” is best described as:", "options": {"A": "A siren malfunction", "B": "Public panic caused by sirens", "C": "An emotional reaction that blocks reason and prudence", "D": "Improper lighting use"}, "correct": "C"}];
+
+  const SECTIONS = ["All", ...Array.from(new Set(DATA.map(d => d.section)))];
+
+  const state = {
+    section: "All",
+    search: "",
+    attempts: new Set(),
+    correct: new Set(),
+    selections: new Map(), // id -> selected letter
+  };
+
+  const elQuiz = document.getElementById("quiz");
+  const elTabs = document.getElementById("tabs");
+  const elShown = document.getElementById("shownCount");
+  const elTotal = document.getElementById("totalCount");
+  const elScoreNow = document.getElementById("scoreNow");
+  const elAttemptsNow = document.getElementById("attemptsNow");
+  const elActiveSection = document.getElementById("activeSection");
+  const elScoreLine = document.getElementById("scoreLine");
+  const elSearch = document.getElementById("qSearch");
+
+  function norm(s) { return (s || "").toLowerCase(); }
+
+  function filtered() {
+    return DATA.filter(d => {
+      const secOk = (state.section === "All") || d.section === state.section;
+      const hay = norm(d.q + " " + Object.values(d.options).join(" "));
+      const searchOk = !state.search || hay.includes(norm(state.search));
+      return secOk && searchOk;
+    });
+  }
+
+  function renderTabs() {
+    elTabs.innerHTML = "";
+    SECTIONS.forEach(sec => {
+      const b = document.createElement("button");
+      b.className = "tab" + (sec === state.section ? " active" : "");
+      b.textContent = sec;
+      b.addEventListener("click", () => {
+        state.section = sec;
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        b.classList.add("active");
+        elActiveSection.textContent = sec;
+        render();
+      });
+      elTabs.appendChild(b);
+    });
+  }
+
+  function makeChoice(qid, letter, text, correctLetter) {
+    const c = document.createElement("div");
+    c.className = "choice";
+    c.dataset.qid = qid;
+    c.dataset.letter = letter;
+
+    const row = document.createElement("div");
+    row.className = "row";
+
+    const L = document.createElement("div");
+    L.className = "letter";
+    L.textContent = letter;
+
+    const T = document.createElement("div");
+    T.className = "txt";
+    T.textContent = text;
+
+    row.appendChild(L); row.appendChild(T);
+    c.appendChild(row);
+
+    const fb = document.createElement("div");
+    fb.className = "fb";
+    fb.textContent = (letter === correctLetter) ? "Correct ✅" : `Incorrect ❌  (Correct answer: ${correctLetter})`;
+    c.appendChild(fb);
+
+    c.addEventListener("click", () => {
+      const card = c.closest(".card");
+      card.querySelectorAll(".choice").forEach(x => x.classList.remove("correct","wrong","reveal"));
+
+      state.attempts.add(qid);
+      state.selections.set(qid, letter);
+
+      if (letter === correctLetter) {
+        state.correct.add(qid);
+        c.classList.add("correct","reveal");
+      } else {
+        state.correct.delete(qid);
+        c.classList.add("wrong","reveal");
+        const correctEl = card.querySelector(`.choice[data-letter="${correctLetter}"]`);
+        if (correctEl) correctEl.classList.add("correct");
+      }
+      updateScoreUI();
+    });
+
+    return c;
+  }
+
+  function render() {
+    const list = filtered();
+    elQuiz.innerHTML = "";
+
+    list.forEach(d => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.dataset.qid = d.id;
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+
+      const qnum = document.createElement("div");
+      qnum.className = "qnum";
+      qnum.textContent = String(d.id);
+
+      const sect = document.createElement("div");
+      sect.className = "sect";
+      sect.textContent = d.section;
+
+      meta.appendChild(qnum);
+      meta.appendChild(sect);
+
+      const q = document.createElement("div");
+      q.className = "question";
+      q.textContent = d.q;
+
+      const answers = document.createElement("div");
+      answers.className = "answers";
+
+      ["A","B","C","D"].forEach(letter => {
+        const ch = makeChoice(d.id, letter, d.options[letter], d.correct);
+        answers.appendChild(ch);
+      });
+
+      const prior = state.selections.get(d.id);
+      if (prior) {
+        const chosen = answers.querySelector(`.choice[data-letter="${prior}"]`);
+        if (chosen) {
+          answers.querySelectorAll(".choice").forEach(x => x.classList.remove("correct","wrong","reveal"));
+          if (prior === d.correct) {
+            chosen.classList.add("correct","reveal");
+          } else {
+            chosen.classList.add("wrong","reveal");
+            const correctEl = answers.querySelector(`.choice[data-letter="${d.correct}"]`);
+            if (correctEl) correctEl.classList.add("correct");
+          }
+        }
+      }
+
+      card.appendChild(meta);
+      card.appendChild(q);
+      card.appendChild(answers);
+      elQuiz.appendChild(card);
+    });
+
+    elShown.textContent = String(list.length);
+    elTotal.textContent = String(DATA.length);
+    updateScoreUI();
+  }
+
+  function updateScoreUI() {
+    elAttemptsNow.textContent = String(state.attempts.size);
+    elScoreNow.textContent = String(state.correct.size);
+    elScoreLine.textContent = `Score: ${state.correct.size} / ${state.attempts.size}`;
+  }
+
+  document.getElementById("revealAll").addEventListener("click", () => {
+    const list = filtered();
+    list.forEach(d => {
+      state.attempts.add(d.id);
+      state.correct.add(d.id);
+      state.selections.set(d.id, d.correct);
+    });
+    render();
+  });
+
+  document.getElementById("clearAll").addEventListener("click", () => {
+    const list = filtered().map(d => d.id);
+    list.forEach(id => {
+      state.attempts.delete(id);
+      state.correct.delete(id);
+      state.selections.delete(id);
+    });
+    render();
+  });
+
+  elSearch.addEventListener("input", (e) => {
+    state.search = e.target.value || "";
+    render();
+  });
+
+  renderTabs();
+  render();
+</script>
+</body>
+</html>
